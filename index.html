@@ -1,44 +1,130 @@
-import java.util.Scanner;
 
-public class SimpleCalculator {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
 
-        System.out.print("Enter first number: ");
-        double num1 = scanner.nextDouble();
-
-        System.out.print("Enter second number: ");
-        double num2 = scanner.nextDouble();
-
-        System.out.print("Choose an operator (+, -, *, /): ");
-        char operator = scanner.next().charAt(0);
-
-        double result = 0;
-
-        switch (operator) {
-            case '+':
-                result = num1 + num2;
-                break;
-            case '-':
-                result = num1 - num2;
-                break;
-            case '*':
-                result = num1 * num2;
-                break;
-            case '/':
-                if (num2 != 0) {
-                    result = num1 / num2;
-                } else {
-                    System.out.println("Error: Division by zero.");
-                    return;
-                }
-                break;
-            default:
-                System.out.println("Invalid operator.");
-                return;
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eeeeee;
+            text-align: center;
+            padding-top: 80px;
         }
 
-        System.out.println("Result: " + result);
-        scanner.close();
-    }
-}
+        .calculator {
+            background-color: white;
+            width: 300px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px #cccccc;
+        }
+
+        h2 {
+            color: #333333;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            color: #333333;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Simple Calculator</h2>
+
+        <p>Enter first number:</p>
+        <input type="number" id="num1">
+
+        <p>Enter second number:</p>
+        <input type="number" id="num2">
+
+        <p>Choose an operator:</p>
+
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <p id="result">Result will appear here</p>
+
+    </div>
+
+    <script>
+        function calculate() {
+
+            let num1 = parseFloat(document.getElementById("num1").value);
+            let num2 = parseFloat(document.getElementById("num2").value);
+            let operator = document.getElementById("operator").value;
+
+            let result = 0;
+
+            switch (operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+
+                case '-':
+                    result = num1 - num2;
+                    break;
+
+                case '*':
+                    result = num1 * num2;
+                    break;
+
+                case '/':
+                    if (num2 != 0) {
+                        result = num1 / num2;
+                    } else {
+                        document.getElementById("result").innerHTML =
+                            "Error: Division by zero.";
+                        return;
+                    }
+                    break;
+
+                default:
+                    document.getElementById("result").innerHTML =
+                        "Invalid operator.";
+                    return;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Result: " + result;
+        }
+    </script>
+
+</body>
+</html>
